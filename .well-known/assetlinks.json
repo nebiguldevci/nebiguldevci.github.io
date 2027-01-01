@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.echoring.game",
+    "sha256_cert_fingerprints": ["E2:71:35:33:39:62:D1:54:17:31:21:2E:9B:E0:31:2E:03:8F:1D:87:9F:D6:37:BE:AB:44:DD:5C:3F:0B:95:59"]
+  }
+}]

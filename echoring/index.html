@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Echoring</title>
+<meta name="description" content="A friend challenges you in Echoring."><meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Echoring"><meta property="og:description" content="Can you beat your friend's ghosts?"><meta property="og:image" content="https://nebiguldevci.github.io/icon.png">
+<link rel="icon" href="../icon.png">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font:18px/1.45 system-ui,sans-serif;background:#0f3335;color:#f6ead2}
+img{width:112px;border-radius:24px}h1{margin:4px 0 0;font-size:26px;line-height:1.2;text-wrap:balance;overflow-wrap:anywhere}p{margin:0;max-width:32ch}
+a,button{display:flex;align-items:center;justify-content:center;width:min(320px,100%);min-height:54px;padding:8px 18px;border-radius:27px;font:600 18px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+#open{background:#ffb52e;color:#23190a;border:0}#store{border:2px solid rgba(255,255,255,.3);color:#f6ead2}#copy{border:0;background:none;color:#a9c9bd;font-size:15px;min-height:44px}.small{font-size:15px;color:#a9c9bd}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}[hidden]{display:none}</style></head>
+<body><img src="../icon.png" alt=""><h1 id="title"></h1><p id="how"></p>
+<a id="open" hidden></a><a id="store" rel="noopener"></a><p class="small" id="after" hidden></p><button id="copy" hidden></button>
+<script>
+// Kod adresin # kısmındadır, tarayıcı onu siteye göndermez. Burada yalnızca ekranda ad ve puan göstermek için okunur.
+const tr=(navigator.language||'').toLowerCase().startsWith('tr'),$=id=>document.getElementById(id),PKG='com.echoring.game';
+document.documentElement.lang=tr?'tr':'en';
+const h=location.hash.slice(1),duel=/^ER4-([0-9a-z]{1,4})-[0-9a-z]{1,3}-[0-9A-Za-z]{2}-((?:[0-9a-f]{2}){0,48})-[0-9A-Za-z]{1,400}-[0-9a-z]{1,4}$/.exec(h),pal=/^EF1-([0-9A-Z]{8})-((?:[0-9a-f]{2}){0,48})$/.exec(h);
+const nameOf=x=>[...new TextDecoder().decode(Uint8Array.from(x.match(/../g)||[],q=>parseInt(q,16))).replace(/[\p{C}\s]+/gu,' ').trim()].slice(0,12).join('');
+const who=duel?nameOf(duel[2]):pal?nameOf(pal[2]):'',n=duel?parseInt(duel[1],36):0,ok=duel||pal;
+$('title').textContent=duel?(tr?(who||'Arkadaşın')+' sana meydan okuyor: '+n+' puan':(who||'Your friend')+' challenges you: '+n+' points')
+  :pal?(tr?(who||'Arkadaşın')+' seni Echoring\'e çağırıyor':(who||'Your friend')+' invites you to Echoring'):'Echoring';
+$('how').textContent=duel?(tr?'Onun hayaletlerine karşı yarış, puanını geç.':'Race against their ghosts and beat the score.'):pal?(tr?'Arkadaş olun, birbirinize meydan okuyun.':'Become friends and challenge each other.'):(tr?'Tek dokunuşla oynanan refleks oyunu. Rakibin sensin.':'A one tap reflex game. Your rival is you.');
+const android=/android/i.test(navigator.userAgent),store='https://play.google.com/store/apps/details?id='+PKG;
+$('store').textContent=tr?'Google Play\'den indir':'Get it on Google Play';$('store').href=store;
+if(ok){
+  if(android){$('open').hidden=false;$('open').textContent=tr?'Oyunu aç':'Open the game';
+    $('open').href='intent://'+location.host+location.pathname+'#'+h+'#Intent;scheme=https;package='+PKG+';S.browser_fallback_url='+encodeURIComponent(store)+';end'}
+  $('after').hidden=false;$('after').textContent=android?(tr?'Oyunu yeni indirdiysen bu sayfaya dönüp "Oyunu aç"a dokun.':'Just installed it? Come back here and tap "Open the game".'):(tr?'Echoring Android telefonlarda oynanır. Bağlantıyı telefonunda aç.':'Echoring runs on Android phones. Open this link on your phone.');
+  if(duel){$('copy').hidden=false;$('copy').textContent=tr?'Açılmıyor mu? Kodu kopyala':'Not opening? Copy the code';
+    $('copy').onclick=async()=>{let k=false;try{await navigator.clipboard.writeText(h);k=true}catch(e){}$('copy').textContent=k?(tr?'Kopyalandı. Oyunda "Meydan oku", sonra "Gelen meydan okumayı aç"':'Copied. In the game tap "Challenge", then "Open a challenge"'):(tr?'Kopyalanamadı':'Could not copy')}}
+}
+addEventListener('hashchange',()=>location.reload());
+</script></body></html>
